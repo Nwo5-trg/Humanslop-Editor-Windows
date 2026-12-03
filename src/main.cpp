@@ -94,12 +94,13 @@ class $modify(EditorWindowPopupHook, EditorWindowPopup) {
             }
         };
 
-        auto closeButtonBase = fields->topContainer ? fields->topContainer : fields->background;
-        fields->closeButton->setPosition({
-            ui::x(closeButtonBase) - ui::w(closeButtonBase) / 2 + CLOSE_OFFSET * scaleFactor,
-            ui::y(closeButtonBase) + ui::h(closeButtonBase) - CLOSE_OFFSET * scaleFactor
-        });
-
+        fields->closeButton->setPosition(
+            ui::topLeft(
+                fields->topContainer ? fields->topContainer : fields->background,
+                -CLOSE_OFFSET * scaleFactor
+            )
+        );
+       
         if (m_closeSprite) {
             Setup(m_closeSprite)
                 .pos(fields->closeButton)
@@ -120,11 +121,11 @@ class $modify(EditorWindowPopupHook, EditorWindowPopup) {
         );
 
         Setup(fields->leftCorner)
-            .pos(ui::bottomLeft(m_background) - CORNER_OFFSET * scaleFactor)
+            .pos(ui::bottomLeft(fields->background, CORNER_OFFSET * scaleFactor))
             .scale(scaleFactor);
         
         Setup(fields->rightCorner)
-            .pos(ui::right(m_background).x + CORNER_OFFSET * scaleFactor, ui::bottom(m_background).y - CORNER_OFFSET * scaleFactor)
+            .pos(ui::bottomRight(fields->background, CORNER_OFFSET * scaleFactor))
             .scale(scaleFactor);
 
         if (settings::alwaysShowResizeCorners) {
@@ -155,7 +156,7 @@ class $modify(EditorWindowPopupHook, EditorWindowPopup) {
             return false;
         }
 
-        if (!settings::enabled) {
+        if (!settings::enabled || (m_isEmotePicker && Loader::get()->isModLoaded("kx_.better-emote-picker"))) {
             return true;
         }
 

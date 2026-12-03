@@ -10,5 +10,3 @@ so now editor windows have...
 - better looking scaled popups (e.g. editor grid size)
 - fancier scroll bar
 - resize corner indicators on hover (desktop only)
-
-also *emote picker* now has labels for different categories :3
