@@ -30,125 +30,125 @@ class $modify(EditorWindowPopupHook, EditorWindowPopup) {
     }
 
     void updateCustom(float) {
-        // auto fields = m_fields.self();
+        auto fields = m_fields.self();
 
-        // m_background->setVisible(false);
+        m_background->setVisible(false);
 
-        // const auto scaleFactor = 1.0f / (settings::lockScale ? m_mainLayer->getScale() : 1.0f);
+        const auto scaleFactor = 1.0f / (settings::lockScale ? m_mainLayer->getScale() : 1.0f);
         
-        // Setup(fields->background)
-        //     .scaleMultiplier(scaleFactor)
-        //     .pos(m_background)
-        //     .size(m_background);
+        Setup(fields->background)
+            .scaleMultiplier(scaleFactor)
+            .pos(m_background)
+            .size(m_background);
 
-        // if (fields->topContainer) {
-        //     for (auto nineSlice : fields->topContainer->getChildrenExt<NineSlice>()) {
-        //         Setup(nineSlice)
-        //             .scaleMultiplier(scaleFactor)
-        //             .height(std::max(10.0f, (settings::specialZoneSize / 2)) * scaleFactor);
-        //     }
+        if (fields->topContainer) {
+            for (auto nineSlice : fields->topContainer->getChildrenExt<NineSlice>()) {
+                Setup(nineSlice)
+                    .scaleMultiplier(scaleFactor)
+                    .height(std::max(10.0f, (settings::specialZoneSize / 2)) * scaleFactor);
+            }
 
-        //     const auto width = (ui::w(m_background) / fields->topContainer->getScale()) - (ui::w(fields->topCenter) * 2);
-        //     fields->topCenter->setScaleX(std::max(0.0f, width / ui::w(fields->topCenter)));
+            const auto width = (ui::w(m_background) / fields->topContainer->getScale()) - (ui::w(fields->topCenter) * 2);
+            fields->topCenter->setScaleX(std::max(0.0f, width / ui::w(fields->topCenter)));
 
-        //     Setup(fields->topContainer)
-        //         .pos(ui::top(m_background))
-        //         .updateLayout();
-        // }
+            Setup(fields->topContainer)
+                .pos(ui::top(m_background))
+                .updateLayout();
+        }
 
-        // if (fields->scrollbar) {
-        //     // the scroll bar can b deleted and shit so this is safer
-        //     auto scrollbarLayer = m_scrollContentLayer->getChildByType<CCLayerColor>();
+        if (fields->scrollbar) {
+            // the scroll bar can b deleted and shit so this is safer
+            auto scrollbarLayer = m_scrollContentLayer->getChildByType<CCLayerColor>();
 
-        //     if (scrollbarLayer) {
-        //         const auto last = fields->lastScrollPos;
-        //         fields->lastScrollPos = ui::pos(scrollbarLayer);
+            if (scrollbarLayer) {
+                const auto last = fields->lastScrollPos;
+                fields->lastScrollPos = ui::pos(scrollbarLayer);
                 
-        //         Setup(fields->scrollbar)
-        //             .pos(ui::x(scrollbarLayer) - SCROLLBAR_OFFSET, ui::y(scrollbarLayer))
-        //             .size(4.0f, ui::h(scrollbarLayer))
-        //             .opacity((last.x == fields->lastScrollPos.x && last.y != fields->lastScrollPos.y) ? 200 : 125)
-        //             .visible(true);
+                Setup(fields->scrollbar)
+                    .pos(ui::x(scrollbarLayer) - SCROLLBAR_OFFSET, ui::y(scrollbarLayer))
+                    .size(4.0f, ui::h(scrollbarLayer))
+                    .opacity((last.x == fields->lastScrollPos.x && last.y != fields->lastScrollPos.y) ? 200 : 125)
+                    .visible(true);
 
-        //         scrollbarLayer->setVisible(false);
-        //     }
-        //     else {
-        //         fields->scrollbar->setVisible(false);
-        //     }
-        // }
+                scrollbarLayer->setVisible(false);
+            }
+            else {
+                fields->scrollbar->setVisible(false);
+            }
+        }
 
-        // auto toggleAction = [] (bool condition, CCNode* node, geode::Function<CCAction*()> off, geode::Function<CCAction*()> on, bool elseCondition = true) {
-        //     if (condition) {
-        //         if (!node->getUserFlag("selected"_spr)) {
-        //             node->stopAllActions();
-        //             node->setUserFlag("selected"_spr, true);
-        //             node->runAction(on());
-        //         }
-        //     }
-        //     else if (elseCondition) {
-        //         if (node->getUserFlag("selected"_spr)) {
-        //             node->stopAllActions();
-        //             node->setUserFlag("selected"_spr, false);
-        //             node->runAction(off());
-        //         }
-        //     }
-        // };
+        auto toggleAction = [] (bool condition, CCNode* node, geode::Function<CCAction*()> off, geode::Function<CCAction*()> on, bool elseCondition = true) {
+            if (condition) {
+                if (!node->getUserFlag("selected"_spr)) {
+                    node->stopAllActions();
+                    node->setUserFlag("selected"_spr, true);
+                    node->runAction(on());
+                }
+            }
+            else if (elseCondition) {
+                if (node->getUserFlag("selected"_spr)) {
+                    node->stopAllActions();
+                    node->setUserFlag("selected"_spr, false);
+                    node->runAction(off());
+                }
+            }
+        };
 
-        // fields->closeButton->setPosition(
-        //     ui::topLeft(
-        //         fields->topContainer ? fields->topContainer : fields->background,
-        //         -CLOSE_OFFSET * scaleFactor
-        //     )
-        // );
+        fields->closeButton->setPosition(
+            ui::topLeft(
+                fields->topContainer ? fields->topContainer : fields->background,
+                -CLOSE_OFFSET * scaleFactor
+            )
+        );
        
-        // if (m_closeSprite) {
-        //     Setup(m_closeSprite)
-        //         .pos(fields->closeButton)
-        //         .scaleToFit(ui::sw(fields->closeButton))
-        //         .hide();
-        // }
+        if (m_closeSprite) {
+            Setup(m_closeSprite)
+                .pos(fields->closeButton)
+                .scaleToFit(ui::sw(fields->closeButton))
+                .hide();
+        }
 
-        // if (fields->lastWindowScale != m_windowScale) {
-        //     fields->lastWindowScale = m_windowScale;
+        if (fields->lastWindowScale != m_windowScale) {
+            fields->lastWindowScale = m_windowScale;
 
-        //     fields->closeButton->setScale(settings::closeButtonScale * scaleFactor);
-        // }
+            fields->closeButton->setScale(settings::closeButtonScale * scaleFactor);
+        }
 
-        // toggleAction(
-        //     m_closeSprite->getOpacity() != 255, fields->closeButton,
-        //     [&] { return CCEaseBounceOut::create(CCScaleTo::create(0.4f, settings::closeButtonScale * scaleFactor)); },
-        //     [&] { return CCEaseBounceOut::create(CCScaleTo::create(0.4f, settings::closeButtonScale * scaleFactor * BUTTON_SCALE_FACTOR)); }
-        // );
+        toggleAction(
+            m_closeSprite->getOpacity() != 255, fields->closeButton,
+            [&] { return CCEaseBounceOut::create(CCScaleTo::create(0.4f, settings::closeButtonScale * scaleFactor)); },
+            [&] { return CCEaseBounceOut::create(CCScaleTo::create(0.4f, settings::closeButtonScale * scaleFactor * BUTTON_SCALE_FACTOR)); }
+        );
 
-        // Setup(fields->leftCorner)
-        //     .pos(ui::bottomLeft(fields->background, CORNER_OFFSET * scaleFactor))
-        //     .scale(scaleFactor);
+        Setup(fields->leftCorner)
+            .pos(ui::bottomLeft(fields->background, CORNER_OFFSET * scaleFactor))
+            .scale(scaleFactor);
         
-        // Setup(fields->rightCorner)
-        //     .pos(ui::bottomRight(fields->background, CORNER_OFFSET * scaleFactor))
-        //     .scale(scaleFactor);
+        Setup(fields->rightCorner)
+            .pos(ui::bottomRight(fields->background, CORNER_OFFSET * scaleFactor))
+            .scale(scaleFactor);
 
-        // if (settings::alwaysShowResizeCorners) {
-        //     Setup(fields->leftCorner)
-        //         .userFlag("selected"_spr, true)
-        //         .opacity(settings::cornerOpacity.get());
+        if (settings::alwaysShowResizeCorners) {
+            Setup(fields->leftCorner)
+                .userFlag("selected"_spr, true)
+                .opacity(settings::cornerOpacity.get());
 
-        //     Setup(fields->rightCorner)
-        //         .userFlag("selected"_spr, true)
-        //         .opacity(settings::cornerOpacity.get());
-        // }
-        // else {
-        //     const auto mousePos = this->m_mainLayer->convertToNodeSpace(cocos::getMousePos());
+            Setup(fields->rightCorner)
+                .userFlag("selected"_spr, true)
+                .opacity(settings::cornerOpacity.get());
+        }
+        else {
+            const auto mousePos = this->m_mainLayer->convertToNodeSpace(cocos::getMousePos());
 
-        //     toggleAction(
-        //         mousePos.fuzzyEquals(ui::bottomLeft(m_background), settings::specialZoneSize / 2) && !fields->mouseDown, fields->leftCorner,
-        //         [] { return CCFadeTo::create(0.25f, 0); }, [] { return CCFadeTo::create(0.25f, settings::cornerOpacity); }, !fields->mouseDown
-        //     );
-        //     toggleAction(
-        //         mousePos.fuzzyEquals({ui::bottomRight(m_background)}, settings::specialZoneSize / 2) && !fields->mouseDown, fields->rightCorner,
-        //         [] { return CCFadeTo::create(0.25f, 0); }, [] { return CCFadeTo::create(0.25f, settings::cornerOpacity); }, !fields->mouseDown
-        //     );
-        // }
+            toggleAction(
+                mousePos.fuzzyEquals(ui::bottomLeft(m_background), settings::specialZoneSize / 2) && !fields->mouseDown, fields->leftCorner,
+                [] { return CCFadeTo::create(0.25f, 0); }, [] { return CCFadeTo::create(0.25f, settings::cornerOpacity); }, !fields->mouseDown
+            );
+            toggleAction(
+                mousePos.fuzzyEquals({ui::bottomRight(m_background)}, settings::specialZoneSize / 2) && !fields->mouseDown, fields->rightCorner,
+                [] { return CCFadeTo::create(0.25f, 0); }, [] { return CCFadeTo::create(0.25f, settings::cornerOpacity); }, !fields->mouseDown
+            );
+        }
     }
 
     bool initWindow(EditorUI* editorUI, float width, float height, int windowID, int unused) {

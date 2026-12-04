@@ -17,7 +17,7 @@
 		]
 	},
 	"dependencies": {
-		"nwo5.silly-api": ">=3.1.0"
+		"nwo5.silly-api": ">=3.2.0"
 	},
 	"tags": ["universal", "editor", "interface", "enhancement", "customization"],
 	"links": {
