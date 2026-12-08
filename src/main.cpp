@@ -67,10 +67,10 @@ class $modify(EditorWindowPopupHook, EditorWindowPopup) {
                 Setup(fields->scrollbar)
                     .pos(ui::x(scrollbarLayer) - SCROLLBAR_OFFSET, ui::y(scrollbarLayer))
                     .size(4.0f, ui::h(scrollbarLayer))
-                    .opacity((last.x == fields->lastScrollPos.x && last.y != fields->lastScrollPos.y) ? 200 : 125)
+                    .opacity(((last.x == fields->lastScrollPos.x && last.y != fields->lastScrollPos.y) || m_scrollContentLayer->m_draggingThumb) ? 200 : 125)
                     .visible(true);
 
-                scrollbarLayer->setVisible(false);
+                scrollbarLayer->setOpacity(0);
             }
             else {
                 fields->scrollbar->setVisible(false);
@@ -244,7 +244,7 @@ class $modify(EditorWindowPopupHook, EditorWindowPopup) {
 
     // reimpl cctouchbegan so closebuttons gets targeted properly and also to apply specialzonesize
     bool ccTouchBegan(CCTouch* touch, CCEvent* event) {
-        if (!settings::enabled) {
+        if (!settings::enabled || !m_fields->background) {
             return EditorWindowPopup::ccTouchBegan(touch, event);
         }
         
