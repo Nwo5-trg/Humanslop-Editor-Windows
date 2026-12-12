@@ -1,6 +1,12 @@
+## v1.0.2
+**Fixed**-
+
+- find object popup
+
 ## v1.0.1
-**Fixed**- 
-some touch stuff
+**Fixed**-
+
+- some touch stuff
 - scrollbar
 
 ## v1.0.0

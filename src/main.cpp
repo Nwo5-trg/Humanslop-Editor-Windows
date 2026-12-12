@@ -264,10 +264,6 @@ class $modify(EditorWindowPopupHook, EditorWindowPopup) {
 
         if (m_inputNodes) {
             for (auto [_, input] : CCDictionaryExt<int, CCTextInputNode*>(m_inputNodes)) {
-                if (input->m_selected) {
-                    input->onClickTrackNode(false);
-                }
-
                 if (!input->isVisible()) {
                     continue;
                 }
@@ -279,6 +275,10 @@ class $modify(EditorWindowPopupHook, EditorWindowPopup) {
                     m_touchID = touch->getID();
 
                     return true;
+                }
+
+                 if (input->m_selected) {
+                    input->onClickTrackNode(false);
                 }
             }
         }

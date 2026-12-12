@@ -8,7 +8,7 @@
 	},
 	"id": "nwo5.humanslop-editor-windows",
 	"name": "Humanslop Editor Windows",
-	"version": "v1.0.1",
+	"version": "v1.0.2",
 	"developer": "nwo5",
 	"description": "100% humanslop editor windows without claude",
 	"resources": {
