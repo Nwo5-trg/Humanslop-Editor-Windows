@@ -29,7 +29,7 @@ class $modify(EditorWindowPopupHook, EditorWindowPopup) {
         (void)self.setHookPriority("EditorWindowPopup::ccTouchBegan", Priority::Replace);
     }
 
-    void updateCustom(float) {
+    void updateCustom(float = {}) {
         auto fields = m_fields.self();
 
         m_background->setVisible(false);
@@ -232,6 +232,7 @@ class $modify(EditorWindowPopupHook, EditorWindowPopup) {
             .parent(m_scrollContentLayer);
 
         this->schedule(schedule_selector(EditorWindowPopupHook::updateCustom));
+        this->updateCustom();
 
         this->addEventListener(MouseInputEvent(), [this] (const MouseInputData& pData) {
             if (pData.button == MouseInputData::Button::Left) {
